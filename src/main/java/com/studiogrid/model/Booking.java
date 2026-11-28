@@ -2,6 +2,7 @@ package com.studiogrid.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "bookings")
@@ -30,6 +31,18 @@ public class Booking {
 
     private String status = "PENDING"; // PENDING, APPROVED, REJECTED, CANCELLED
 
+    @Column(name = "payment_status", nullable = false)
+    private String paymentStatus = "UNPAID"; // UNPAID, PAID, REFUNDED
+
+    @Column(name = "payment_method")
+    private String paymentMethod; // UPI, CARD, NETBANKING, OFFLINE
+
+    @Column(name = "payment_ref")
+    private String paymentRef;
+
+    @Column(name = "paid_at")
+    private LocalDateTime paidAt;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Long getStudioId() { return studioId; }
@@ -46,4 +59,12 @@ public class Booking {
     public void setTotalAmount(Double totalAmount) { this.totalAmount = totalAmount; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+    public String getPaymentStatus() { return paymentStatus; }
+    public void setPaymentStatus(String paymentStatus) { this.paymentStatus = paymentStatus; }
+    public String getPaymentMethod() { return paymentMethod; }
+    public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
+    public String getPaymentRef() { return paymentRef; }
+    public void setPaymentRef(String paymentRef) { this.paymentRef = paymentRef; }
+    public LocalDateTime getPaidAt() { return paidAt; }
+    public void setPaidAt(LocalDateTime paidAt) { this.paidAt = paidAt; }
 }

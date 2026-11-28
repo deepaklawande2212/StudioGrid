@@ -16,8 +16,24 @@ public class StudioController {
     }
 
     @GetMapping
-    public List<Studio> getAllStudios() {
-        return studioRepo.findAll();
+    public List<Studio> getAllStudios(
+            @RequestParam(required = false) String city,
+            @RequestParam(required = false) String setType,
+            @RequestParam(required = false) String maxRate
+    ) {
+        String cleanCity = (city == null) ? "" : city.trim();
+        String cleanType = (setType == null) ? "" : setType.trim();
+        Double parsedMaxRate = null;
+
+        if (maxRate != null && !maxRate.isBlank()) {
+            try {
+                parsedMaxRate = Double.parseDouble(maxRate.trim());
+            } catch (NumberFormatException ignored) {
+                parsedMaxRate = null;
+            }
+        }
+
+        return studioRepo.searchStudios(cleanCity, cleanType, parsedMaxRate);
     }
 
     @GetMapping("/owner/{ownerId}")

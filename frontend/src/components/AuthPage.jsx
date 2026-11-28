@@ -21,6 +21,7 @@ export default function AuthPage({ onLogin }) {
   };
 
   const quickLogin = async (email) => {
+    setError('');
     try {
       const user = await api.login({ email, password: '123456' });
       onLogin(user);
@@ -29,19 +30,24 @@ export default function AuthPage({ onLogin }) {
     }
   };
 
+  const toggleMode = () => {
+    setError('');
+    setIsRegister(!isRegister);
+  };
+
   return (
     <div style={{ minHeight: '88vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
       <div className="card" style={{ width: '100%', maxWidth: '430px', padding: '2rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
           <span className="badge badge-type" style={{ marginBottom: '0.75rem' }}>
             <Sparkles size={12} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-            Increment 1 • Slot Booking
+            Increment 2 • Smart Slots & Filters
           </span>
           <h2 style={{ fontSize: '1.65rem', fontWeight: 800 }}>
             {isRegister ? 'Create StudioGrid Account' : 'Welcome Back'}
           </h2>
           <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginTop: '0.25rem' }}>
-            Book podcasts, cyclorama shoots & brand sets effortlessly.
+            Book Pune podcasts, cyclorama shoots & brand sets effortlessly.
           </p>
         </div>
 
@@ -96,7 +102,7 @@ export default function AuthPage({ onLogin }) {
         <p style={{ textAlign: 'center', marginTop: '1.1rem', fontSize: '0.88rem', color: 'var(--muted)' }}>
           {isRegister ? 'Already have an account?' : 'New to StudioGrid?'}{' '}
           <span
-            onClick={() => setIsRegister(!isRegister)}
+            onClick={toggleMode}
             style={{ color: '#c084fc', cursor: 'pointer', fontWeight: 600 }}
           >
             {isRegister ? 'Sign In' : 'Create Account'}
