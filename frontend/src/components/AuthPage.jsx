@@ -47,7 +47,7 @@ export default function AuthPage({ onLogin }) {
             {isRegister ? 'Create StudioGrid Account' : 'Welcome Back'}
           </h2>
           <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginTop: '0.25rem' }}>
-            Book Pune podcasts, cyclorama shoots & brand sets effortlessly.
+            Book podcasts, cyclorama shoots & brand sets effortlessly.
           </p>
         </div>
 
